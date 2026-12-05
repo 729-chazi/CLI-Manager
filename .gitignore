@@ -1,0 +1,21 @@
+# Build output
+build/
+*.app
+*.iconset/
+*.icns
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# macOS & Editors
+.DS_Store
+*.swp
+*.swo
+*.bak
+*.log
+.vscode/
+.idea/

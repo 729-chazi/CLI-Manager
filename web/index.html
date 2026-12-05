@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI Manager · 本机命令行工具管理</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">&gt;_</div>
+    <div class="brand-text">
+      <h1>CLI Manager</h1>
+      <p class="sub" id="subtitle">正在载入…</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="chip" id="netChip" title="版本检查需要访问 npm / PyPI / GitHub">
+      <span class="dot"></span><span id="netText">网络未就绪</span>
+    </div>
+    <button class="btn" id="rescanBtn">重新扫描</button>
+    <button class="btn" id="detectBtn" title="向没有包管理器元数据的二进制索要版本号（会执行这些二进制的 --version）">探测缺失版本</button>
+    <button class="btn btn-primary" id="checkBtn">检查更新</button>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="search-wrap">
+      <svg viewBox="0 0 20 20" class="search-icon" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="13.5" y1="13.5" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="search" type="search" placeholder="搜索命令名 / 路径 / 包名" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="filter-group">
+      <h3>重要度</h3>
+      <div id="importanceFilters" class="filter-list"></div>
+    </div>
+
+    <div class="filter-group">
+      <h3>安装来源</h3>
+      <div id="managerFilters" class="filter-list"></div>
+    </div>
+
+    <div class="filter-group">
+      <h3>目录分组</h3>
+      <div id="groupFilters" class="filter-list scroll"></div>
+    </div>
+
+    <div class="filter-group">
+      <h3>选项</h3>
+      <label class="check"><input type="checkbox" id="hideSystem"> 隐藏系统自带命令</label>
+      <label class="check"><input type="checkbox" id="onlyOutdated"> 仅显示可升级</label>
+      <label class="check"><input type="checkbox" id="onlyShadowed"> 仅显示被遮挡版本</label>
+      <label class="check"><input type="checkbox" id="onlyOffPath"> 仅显示不在 PATH 的</label>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="foot-row"><span>扫描耗时</span><span id="scanTime">—</span></div>
+      <div class="foot-row"><span>PATH 目录</span><span id="pathCount">—</span></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="table-toolbar">
+      <div class="result-count" id="count">—</div>
+      <div class="sort-controls" id="sortControls">
+        <button class="sort-btn" data-sort="name">名称</button>
+        <button class="sort-btn" data-sort="description">说明</button>
+        <button class="sort-btn" data-sort="version">版本</button>
+        <button class="sort-btn" data-sort="latest">可升级至</button>
+        <button class="sort-btn" data-sort="usage">用过</button>
+        <button class="sort-btn" data-sort="size">大小</button>
+        <button class="sort-btn" data-sort="manager">来源</button>
+        <button class="sort-btn" data-sort="path">路径</button>
+      </div>
+    </div>
+    <div class="table-head" id="thead">
+      <button class="col col-name col-sort" data-sort="name" data-label="命令">命令</button>
+      <button class="col col-desc col-sort" data-sort="description" data-label="说明">说明</button>
+      <button class="col col-ver col-sort" data-sort="version" data-label="当前版本">当前版本</button>
+      <button class="col col-latest col-sort" data-sort="latest" data-label="可升级至">可升级至</button>
+      <button class="col col-size col-sort" data-sort="size" data-label="占用空间">占用空间</button>
+      <button class="col col-used col-sort" data-sort="usage" data-label="用过">用过</button>
+      <button class="col col-mgr col-sort" data-sort="manager" data-label="来源">来源</button>
+      <button class="col col-path col-sort" data-sort="path" data-label="路径">路径</button>
+      <div class="col col-act">操作</div>
+    </div>
+    <div class="table-body" id="tbody">
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="empty" id="empty" hidden>没有匹配的命令</div>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-inner" id="drawerInner"></div>
+</aside>
+<div class="drawer-scrim" id="scrim" hidden></div>
+
+<div class="jobpanel" id="jobpanel" hidden>
+  <div class="job-head">
+    <span class="job-title" id="jobTitle">任务</span>
+    <button class="job-close" id="jobClose">×</button>
+  </div>
+  <div class="job-progress"><div class="bar" id="jobBar"></div></div>
+  <pre class="job-log" id="jobLog"></pre>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
