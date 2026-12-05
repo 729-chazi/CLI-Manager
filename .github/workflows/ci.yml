@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile cli_manager.py server.py scanner.py pkgmgr.py jobs.py netproxy.py descriptions.py
+      - name: Run unit tests
+        run: |
+          python3 -m unittest discover -s tests -v
+
+  swift-build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile SwiftUI macOS client & icon generator
+        run: |
+          mkdir -p build
+          xcrun swiftc -swift-version 5 -o build/makeicon native/makeicon.swift
+          xcrun swiftc -swift-version 5 -parse-as-library \
+            -target arm64-apple-macosx14.0 \
+            -o "build/CLI Manager" "native/CLI Manager.swift"
