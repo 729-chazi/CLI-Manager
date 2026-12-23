@@ -441,13 +441,8 @@ KNOWN = {
     # --- 常用开发与 AI 工具 ---
     "brew": "Homebrew：macOS 包管理器",
     "asc": "App Store Connect 官方命令行工具（版本、构建、TestFlight、审核等）",
-
-
-
-
     "kimi": "Kimi Code 编程助手命令行",
     "mcode-tools": "MiniMax Code 工具集（多模态生成、应用发现）",
-
     "deveco": "DevEco 工具链命令行",
     "devecocli": "DevEco CLI：鸿蒙应用构建与部署",
     "xcodebuildmcp": "让 AI 通过 MCP 驱动 xcodebuild 的工具",
